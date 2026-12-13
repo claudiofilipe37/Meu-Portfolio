@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cláudio E. Filipe | Técnico Multidisciplinar em Tecnologia</title>
+<meta name="description" content="Portfólio de Cláudio E. Filipe — Técnico Multidisciplinar em Tecnologia. Infraestrutura de redes, cibersegurança, manutenção de computadores e programação com IA.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root{
+  --bg:#0a0f1d;
+  --panel:#111a2e;
+  --panel-line:#1e293f;
+  --ink:#e7ecf5;
+  --muted:#8b98b8;
+  --signal:#f2a93c;
+  --data:#5eead4;
+  --radius:14px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Inter',sans-serif;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+.mono{font-family:'JetBrains Mono',monospace;}
+
+/* ===== NETWORK CANVAS ===== */
+#net{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:-1;
+  opacity:0.55;
+}
+.grain{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:radial-gradient(ellipse at top, rgba(94,234,212,0.06), transparent 60%),
+             radial-gradient(ellipse at bottom right, rgba(242,169,60,0.06), transparent 55%);
+}
+
+/* ===== NAV ===== */
+nav{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:clamp(14px,3vw,34px);
+  padding:16px 20px;
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(10,15,29,0.85);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--panel-line);
+  flex-wrap:wrap;
+}
+nav a{
+  color:var(--muted);
+  text-decoration:none;
+  font-family:'JetBrains Mono',monospace;
+  font-size:12.5px;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  padding:6px 2px;
+  position:relative;
+  transition:color 0.25s;
+}
+nav a::after{
+  content:'';
+  width:0%;
+  height:2px;
+  background:var(--data);
+  position:absolute;
+  left:0;
+  bottom:-6px;
+  transition:width 0.3s;
+}
+nav a:hover{color:var(--ink);}
+nav a:hover::after{width:100%;}
+
+/* ===== HERO ===== */
+header{
+  min-height:88vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:60px 20px;
+  position:relative;
+}
+.eyebrow{
+  font-family:'JetBrains Mono',monospace;
+  font-size:12.5px;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--data);
+  border:1px solid rgba(94,234,212,0.35);
+  padding:6px 14px;
+  border-radius:999px;
+  margin-bottom:26px;
+}
+header h1{
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:700;
+  font-size:clamp(34px,7vw,64px);
+  letter-spacing:-0.02em;
+  color:var(--ink);
+}
+header h1 span{color:var(--signal);}
+.role{
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:500;
+  font-size:clamp(16px,2.4vw,20px);
+  color:var(--muted);
+  margin-top:10px;
+}
+.typing{
+  font-family:'JetBrains Mono',monospace;
+  font-size:15px;
+  color:var(--data);
+  margin-top:22px;
+  min-height:22px;
+}
+.typing::after{
+  content:'';
+  display:inline-block;
+  width:8px;
+  height:16px;
+  background:var(--data);
+  margin-left:4px;
+  animation:blink 1s step-end infinite;
+  vertical-align:middle;
+}
+@keyframes blink{50%{opacity:0;}}
+
+.hero-cta{
+  display:flex;
+  gap:14px;
+  margin-top:36px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+/* ===== SECTIONS ===== */
+section{padding:90px 20px 20px;}
+.container{
+  max-width:920px;
+  margin:0 auto 60px;
+  background:var(--panel);
+  border:1px solid var(--panel-line);
+  padding:44px clamp(24px,5vw,52px);
+  border-radius:var(--radius);
+}
+.section-head{
+  display:flex;
+  align-items:baseline;
+  gap:14px;
+  margin-bottom:30px;
+}
+.section-head .num{
+  font-family:'JetBrains Mono',monospace;
+  color:var(--signal);
+  font-size:14px;
+}
+h2{
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:600;
+  font-size:26px;
+  color:var(--ink);
+}
+h3{
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:600;
+  font-size:16px;
+  color:var(--data);
+  margin:26px 0 12px;
+  text-transform:uppercase;
+  letter-spacing:0.04em;
+}
+p{color:var(--muted);}
+b{color:var(--ink);}
+
+/* AVATAR */
+.avatar-wrap{
+  width:160px;height:160px;
+  border-radius:50%;
+  margin:0 auto 26px;
+  padding:4px;
+  background:conic-gradient(from 0deg, var(--data), var(--signal), var(--data));
+}
+.avatar-wrap img,.avatar-fallback{
+  width:100%;height:100%;
+  border-radius:50%;
+  object-fit:cover;
+  display:block;
+  background:var(--panel);
+}
+.avatar-fallback{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:44px;
+  font-weight:700;
+  color:var(--signal);
+}
+
+/* PERSONAL DATA / TAGS */
+.data-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:14px;
+  margin-bottom:8px;
+}
+.data-item{
+  background:var(--bg);
+  border:1px solid var(--panel-line);
+  border-radius:10px;
+  padding:14px 16px;
+}
+.data-item .k{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:0.06em;
+  display:block;
+  margin-bottom:4px;
+}
+.data-item .v{color:var(--ink);font-weight:500;overflow-wrap:anywhere;}
+.data-item .v a{color:inherit;text-decoration:none;}
+.data-item .v a:hover{color:var(--data);}
+
+.tag-row{display:flex;flex-wrap:wrap;gap:10px;}
+.tag{
+  font-family:'JetBrains Mono',monospace;
+  font-size:12.5px;
+  color:var(--ink);
+  background:var(--bg);
+  border:1px solid var(--panel-line);
+  padding:8px 14px;
+  border-radius:8px;
+}
+.tag i{color:var(--data);margin-right:6px;}
+
+.group-note{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);margin:-6px 0 12px;}
+
+/* COURSE LIST */
+.course-list{display:flex;flex-direction:column;gap:8px;}
+.course-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  background:var(--bg);
+  border:1px solid var(--panel-line);
+  border-radius:8px;
+  padding:11px 16px;
+}
+.course-name{font-size:14px;color:var(--ink);}
+.status-badge{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:0.05em;
+  padding:4px 10px;
+  border-radius:999px;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.status-done{background:rgba(94,234,212,0.12);color:var(--data);border:1px solid rgba(94,234,212,0.35);}
+.status-progress{background:rgba(242,169,60,0.12);color:var(--signal);border:1px solid rgba(242,169,60,0.35);}
+.status-planned{background:rgba(139,152,184,0.12);color:var(--muted);border:1px solid var(--panel-line);}
+.status-suggestion{background:transparent;color:var(--muted);border:1px dashed var(--panel-line);}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:26px;}
+.timeline::before{
+  content:'';
+  position:absolute;
+  left:6px;top:6px;bottom:6px;
+  width:1px;
+  background:var(--panel-line);
+}
+.tl-item{position:relative;padding-bottom:28px;}
+.tl-item:last-child{padding-bottom:0;}
+.tl-item::before{
+  content:'';
+  position:absolute;
+  left:-26px;top:4px;
+  width:11px;height:11px;
+  border-radius:50%;
+  background:var(--bg);
+  border:2px solid var(--signal);
+}
+.tl-role{font-weight:600;color:var(--ink);font-size:15.5px;}
+.tl-meta{
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;
+  color:var(--data);
+  margin:4px 0 6px;
+}
+
+.tl-list{list-style:none;margin-top:8px;display:grid;gap:6px;}
+.tl-list li{color:var(--muted);font-size:14px;padding-left:18px;position:relative;}
+.tl-list li::before{content:'';position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--data);}
+
+/* SKILLS */
+.skill{margin-bottom:18px;}
+.skill-top{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:8px;
+  font-size:14px;
+}
+.skill-top .pct{font-family:'JetBrains Mono',monospace;color:var(--data);}
+.bar{background:var(--bg);border:1px solid var(--panel-line);border-radius:20px;overflow:hidden;height:9px;}
+.progress{
+  height:100%;
+  width:0;
+  border-radius:20px;
+  background:linear-gradient(90deg,var(--data),var(--signal));
+  transition:width 1.4s cubic-bezier(.16,1,.3,1);
+}
+
+/* BUTTONS */
+.buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:6px;}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:13px 22px;
+  border:none;
+  border-radius:9px;
+  font-weight:600;
+  font-size:14px;
+  cursor:pointer;
+  text-decoration:none;
+  transition:transform 0.2s, box-shadow 0.2s;
+}
+.btn:hover{transform:translateY(-2px);}
+.btn-primary{background:var(--signal);color:#1a1204;box-shadow:0 8px 24px -8px rgba(242,169,60,0.5);}
+.btn-outline{background:transparent;color:var(--ink);border:1px solid var(--panel-line);}
+.btn-outline:hover{border-color:var(--data);color:var(--data);}
+.btn-ghost{background:var(--panel);color:var(--ink);border:1px solid var(--panel-line);}
+.btn-ghost:hover{border-color:var(--signal);}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:34px 20px;
+  color:var(--muted);
+  font-family:'JetBrains Mono',monospace;
+  font-size:12.5px;
+  border-top:1px solid var(--panel-line);
+}
+footer a{color:var(--data);text-decoration:none;}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  .progress{transition:none;}
+  .typing::after{animation:none;}
+}
+
+/* FOCUS VISIBLE */
+a:focus-visible,button:focus-visible{
+  outline:2px solid var(--data);
+  outline-offset:3px;
+}
+
+@media (max-width:600px){
+  section{padding:60px 14px 10px;}
+  .container{padding:32px 20px;}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="net"></canvas>
+<div class="grain"></div>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#sobre">Sobre</a>
+<a href="#curriculum">Currículo</a>
+<a href="#experiencia">Experiência</a>
+<a href="#habilidades">Habilidades</a>
+<a href="#contato">Contato</a>
+</nav>
+
+<header id="home">
+<p class="eyebrow">Disponível para oportunidades</p>
+<h1>CLÁUDIO E. <span>FILIPE</span></h1>
+<p class="role">Técnico Multidisciplinar em Tecnologia</p>
+<p class="typing mono" id="typing"></p>
+
+<div class="hero-cta">
+  <a href="#contato" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Entrar em contacto</a>
+  <a href="#curriculum" class="btn btn-outline"><i class="fa-solid fa-file-lines"></i> Ver currículo</a>
+</div>
+</header>
+
+<section id="sobre">
+<div class="container">
+  <div class="avatar-wrap">
+    <img src="foto.jpg" alt="Foto de Cláudio E. Filipe" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'avatar-fallback',textContent:'CF'}))">
+  </div>
+  <div class="section-head" style="justify-content:center;">
+    <h2>Sobre Mim</h2>
+  </div>
+  <p style="text-align:center;max-width:640px;margin:0 auto;">
+    Sou <b>Cláudio E. Filipe</b>, técnico multidisciplinar em tecnologia, com foco em infraestrutura de redes e TI.
+  </p>
+  <p style="text-align:center;max-width:640px;margin:12px auto 0;">
+    Trabalho com redes, manutenção de computadores e cibersegurança. Uso IA como ferramenta de produtividade na programação, sobre uma base de JavaScript, HTML e CSS.
+  </p>
+  <p class="mono" style="text-align:center;margin:26px 0 10px;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--data);">Foco atual</p>
+  <div class="tag-row" style="justify-content:center;">
+    <span class="tag">CCNA</span>
+    <span class="tag">CCTV IP</span>
+  </div>
+</div>
+</section>
+
+<section id="curriculum">
+<div class="container">
+  <div class="section-head"><h2>Currículo Vitae</h2></div>
+
+  <h3>Objetivo Profissional</h3>
+  <p style="color:var(--ink);">Técnico de TI com foco em infraestrutura de redes e desenvolvimento web.</p>
+
+  <h3>Dados Pessoais</h3>
+  <div class="data-grid">
+    <div class="data-item"><span class="k">Nome</span><span class="v">Cláudio Edmono Filipe</span></div>
+    <div class="data-item"><span class="k">Nacionalidade</span><span class="v">Angolana</span></div>
+    <div class="data-item"><span class="k">Natural de</span><span class="v">Luanda</span></div>
+    <div class="data-item"><span class="k">Idade</span><span class="v">18 anos</span></div>
+    <div class="data-item"><span class="k">Residência</span><span class="v">Vila de Viana, Luanda</span></div>
+    <div class="data-item"><span class="k">Telefone / WhatsApp</span><span class="v"><a href="tel:+244974325452">+244 974 325 452</a></span></div>
+    <div class="data-item"><span class="k">Email</span><span class="v"><a href="mailto:claudiofilipe37@gmail.com">claudiofilipe37@gmail.com</a></span></div>
+  </div>
+
+  <h3>Formação Académica</h3>
+  <div class="course-list">
+    <div class="course-item"><span class="course-name">Técnico de Informática (Ensino Médio)<br><small style="color:var(--muted);">Instituto Politécnico Privado Carmenf · 2023 – Maio de 2027</small></span><span class="status-badge status-progress">Em curso</span></div>
+  </div>
+
+  <h3>Línguas Faladas</h3>
+  <div class="tag-row">
+    <span class="tag"><i class="fa-solid fa-comment"></i>Português — Fluente</span>
+    <span class="tag"><i class="fa-solid fa-comment"></i>Inglês — Em desenvolvimento</span>
+  </div>
+
+  <h3>Infraestrutura de Redes &amp; TI</h3>
+  <p class="group-note">Instituto Politécnico Privado Carmenf · 2023–2026</p>
+  <div class="course-list">
+    <div class="course-item"><span class="course-name">Redes de Computadores</span><span class="status-badge status-done">Concluído</span></div>
+    <div class="course-item"><span class="course-name">Curso complementar de Redes</span><span class="status-badge status-done">Concluído</span></div>
+    <div class="course-item"><span class="course-name">Cibersegurança (nível básico)</span><span class="status-badge status-done">Concluído</span></div>
+    <div class="course-item"><span class="course-name">Manutenção de Computadores</span><span class="status-badge status-done">Concluído</span></div>
+  </div>
+
+  <h3>Em Desenvolvimento — Redes &amp; CCTV</h3>
+  <div class="course-list">
+    <div class="course-item"><span class="course-name">CCNA (Cisco)</span><span class="status-badge status-planned">Planeado</span></div>
+    <div class="course-item"><span class="course-name">Cabeamento Estruturado (Cat6 e Fibra Óptica)</span><span class="status-badge status-planned">Planeado</span></div>
+    <div class="course-item"><span class="course-name">CCTV e Videovigilância IP (câmeras, NVR, PoE)</span><span class="status-badge status-planned">Planeado</span></div>
+    <div class="course-item"><span class="course-name">Linux Essentials</span><span class="status-badge status-planned">Planeado</span></div>
+  </div>
+
+  <h3>Programação &amp; Desenvolvimento</h3>
+  <div class="course-list">
+    <div class="course-item"><span class="course-name">HTML</span><span class="status-badge status-done">Concluído</span></div>
+    <div class="course-item"><span class="course-name">CSS</span><span class="status-badge status-done">Concluído</span></div>
+    <div class="course-item"><span class="course-name">JavaScript</span><span class="status-badge status-done">Concluído</span></div>
+    <div class="course-item"><span class="course-name">Programação (curso de reforço)</span><span class="status-badge status-done">Concluído</span></div>
+  </div>
+
+  <h3>Office &amp; Apoio Administrativo</h3>
+  <div class="course-list">
+    <div class="course-item"><span class="course-name">Pacote Office (Word, PowerPoint, Excel Avançado)</span><span class="status-badge status-done">Concluído</span></div>
+    <div class="course-item"><span class="course-name">Assistente Administrativo (Básico)</span><span class="status-badge status-planned">Planeado</span></div>
+    <div class="course-item"><span class="course-name">Power BI</span><span class="status-badge status-planned">Planeado</span></div>
+  </div>
+</div>
+</section>
+
+<section id="experiencia">
+<div class="container">
+  <div class="section-head"><h2>Experiência</h2></div>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-role">Estagiário em Infraestrutura de Redes de Computadores</div>
+      <div class="tl-meta">Zeros Uns Tecnologia · 8 de Outubro de 2026 – 16 de Janeiro de 2027 · Estágio em curso</div>
+      <ul class="tl-list">
+        <li>Infraestrutura de redes de computadores</li>
+      </ul>
+    </div>
+    <div class="tl-item">
+      <div class="tl-role">Técnico de Manutenção Informática (Voluntário)</div>
+      <div class="tl-meta">Instituto Politécnico Privado Carmenf · Novembro de 2024 – Maio de 2026 · 18 meses</div>
+      <ul class="tl-list">
+        <li>Selecionado pela direção entre os melhores alunos de Informática</li>
+        <li>Diagnóstico e reparação de hardware e software</li>
+        <li>Manutenção preventiva de equipamentos</li>
+        <li>Responsável técnico pela manutenção do colégio, em equipa</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="habilidades">
+<div class="container">
+  <div class="section-head"><h2>Habilidades</h2></div>
+
+  <div class="skill" data-pct="96"><div class="skill-top"><span>Infraestrutura de Redes</span><span class="pct mono">96%</span></div><div class="bar"><div class="progress"></div></div></div>
+  <div class="skill" data-pct="92"><div class="skill-top"><span>Programação com IA (JavaScript, HTML, CSS)</span><span class="pct mono">92%</span></div><div class="bar"><div class="progress"></div></div></div>
+  <div class="skill" data-pct="88"><div class="skill-top"><span>Pacote Office</span><span class="pct mono">88%</span></div><div class="bar"><div class="progress"></div></div></div>
+  <div class="skill" data-pct="55"><div class="skill-top"><span>Cibersegurança</span><span class="pct mono">55%</span></div><div class="bar"><div class="progress"></div></div></div>
+</div>
+</section>
+
+<section id="contato">
+<div class="container" style="text-align:center;">
+  <div class="section-head" style="justify-content:center;"><h2>Contato</h2></div>
+  <p style="margin-bottom:26px;">Estou disponível para estágios, oportunidades de emprego e projectos na área de TI.</p>
+  <div class="buttons">
+    <a href="https://wa.me/244974325452" target="_blank" rel="noopener"><button class="btn btn-primary" style="background:#25D366;color:#fff;box-shadow:none;"><i class="fa-brands fa-whatsapp"></i> WhatsApp</button></a>
+    <a href="mailto:claudiofilipe37@gmail.com"><button class="btn btn-ghost"><i class="fa-solid fa-envelope"></i> Email</button></a>
+    <a href="tel:+244974325452"><button class="btn btn-outline"><i class="fa-solid fa-phone"></i> Ligar</button></a>
+    <a href="https://www.linkedin.com/in/" target="_blank" rel="noopener"><button class="btn btn-ghost"><i class="fa-brands fa-linkedin"></i> LinkedIn</button></a>
+  </div>
+</div>
+</section>
+
+<footer>
+<p>© 2026 Cláudio E. Filipe — Feito com <a href="#home">foco &amp; código</a></p>
+<p style="margin-top:6px;opacity:0.7;font-style:italic;">Este portfólio foi concebido e desenvolvido por mim.</p>
+</footer>
+
+<script>
+/* ===== TYPING EFFECT ===== */
+const phrases = ["Infraestrutura de Redes", "Cibersegurança", "Manutenção de Computadores", "Programação com IA"];
+const typingEl = document.getElementById("typing");
+let pIndex = 0, cIndex = 0, deleting = false;
+
+function typeLoop(){
+  const current = phrases[pIndex];
+  if(!deleting){
+    cIndex++;
+    typingEl.textContent = current.slice(0, cIndex);
+    if(cIndex === current.length){ deleting = true; setTimeout(typeLoop, 1400); return; }
+  } else {
+    cIndex--;
+    typingEl.textContent = current.slice(0, cIndex);
+    if(cIndex === 0){ deleting = false; pIndex = (pIndex + 1) % phrases.length; }
+  }
+  setTimeout(typeLoop, deleting ? 35 : 65);
+}
+typeLoop();
+
+/* ===== SKILL BARS ON SCROLL ===== */
+const skillObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      const bar = entry.target.querySelector(".progress");
+      bar.style.width = entry.target.dataset.pct + "%";
+      skillObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.4 });
+document.querySelectorAll(".skill").forEach(el => skillObserver.observe(el));
+
+/* ===== NETWORK CANVAS BACKGROUND ===== */
+const canvas = document.getElementById("net");
+const ctx = canvas.getContext("2d");
+let w, h, nodes;
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function resize(){
+  w = canvas.width = window.innerWidth;
+  h = canvas.height = window.innerHeight;
+}
+function initNodes(){
+  const count = Math.min(70, Math.floor((w * h) / 22000));
+  nodes = Array.from({length: count}, () => ({
+    x: Math.random() * w,
+    y: Math.random() * h,
+    vx: (Math.random() - 0.5) * 0.35,
+    vy: (Math.random() - 0.5) * 0.35
+  }));
+}
+function step(){
+  ctx.clearRect(0, 0, w, h);
+  for(const n of nodes){
+    n.x += n.vx; n.y += n.vy;
+    if(n.x < 0 || n.x > w) n.vx *= -1;
+    if(n.y < 0 || n.y > h) n.vy *= -1;
+  }
+  for(let i = 0; i < nodes.length; i++){
+    for(let j = i + 1; j < nodes.length; j++){
+      const a = nodes[i], b = nodes[j];
+      const dx = a.x - b.x, dy = a.y - b.y;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+      if(dist < 140){
+        ctx.strokeStyle = `rgba(94,234,212,${0.16 * (1 - dist/140)})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+      }
+    }
+  }
+  for(const n of nodes){
+    ctx.fillStyle = "rgba(242,169,60,0.85)";
+    ctx.beginPath();
+    ctx.arc(n.x, n.y, 1.8, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  if(!reduceMotion) requestAnimationFrame(step);
+}
+resize();
+initNodes();
+window.addEventListener("resize", () => { resize(); initNodes(); });
+step();
+</script>
+
+</body>
+</html>
